@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   setup:
-    uses: retroofan/devops-project-cicd/.github/workflows/setup.yml@main
+    uses: retroofan/devops-project-cicd/.github/workflows/setup.yaml@main
 
   build-and-push:
     needs: setup
@@ -58,4 +58,4 @@ jobs:
 
   status:
     needs: [setup, build-and-push]
-    uses: retroofan/devops-project-cicd/.github/workflows/status.yml@main
+    uses: retroofan/devops-project-cicd/.github/workflows/status.yaml@main
