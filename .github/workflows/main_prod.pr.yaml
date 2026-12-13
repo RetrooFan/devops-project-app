@@ -6,7 +6,7 @@ on:
 
 jobs:
   setup:
-    uses: retroofan/devops-project-cicd/.github/workflows/setup.yml@main
+    uses: retroofan/devops-project-cicd/.github/workflows/setup.yaml@main
 
   pre-build:
     needs: setup
@@ -41,4 +41,4 @@ jobs:
 
   status:
     needs: [setup, pre-build]
-    uses: retroofan/devops-project-cicd/.github/workflows/status.yml@main
+    uses: retroofan/devops-project-cicd/.github/workflows/status.yaml@main
