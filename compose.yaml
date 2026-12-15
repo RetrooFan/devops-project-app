@@ -1,13 +1,13 @@
 services:
-  node-app-dev:
+  devops-project-dev:
     build:
       target: dev
-    container_name: node-app-dev
+    container_name: devops-project-dev
     ports:
       - '3000:3000'
-  node-app-prod:
+  devops-project-prod:
     build:
       target: prod
-    container_name: node-app-prod
+    container_name: devops-project-prod
     ports:
       - '8000:3000'
