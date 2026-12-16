@@ -51,6 +51,7 @@ jobs:
         with:
           context: .
           target: prod
+          platforms: linux/arm64
           push: true
           tags: ${{ steps.login-ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_NAME }}-${{ needs.setup.outputs.ENV_NAME }}:${{ env.VERSION }}
           cache-from: type=gha
