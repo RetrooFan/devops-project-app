@@ -8,6 +8,8 @@ permissions:
   id-token: write
   contents: read
 
+# DELETE THIS COMMENT
+
 jobs:
   pre-build:
     uses: ./.github/workflows/pre_build.yaml
