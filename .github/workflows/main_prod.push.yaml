@@ -2,35 +2,30 @@ name: Build and Push to AWS ECR
 
 on:
   push:
-    branches: [main, main-prod, prod]
+    branches: [main]
 
 permissions:
   id-token: write
   contents: read
 
 jobs:
-  setup:
-    uses: retroofan/devops-project-cicd/.github/workflows/setup.yaml@main
+  pre-build:
+    uses: ./.github/workflows/pre_build.yaml
 
   build-and-push:
-    needs: setup
+    needs: pre-build
     runs-on: ubuntu-latest
-    environment: ${{ needs.setup.outputs.ENV_NAME }}
+    environment: prod
     env:
       AWS_REGION: eu-central-1
 
     steps:
-      - name: Show config
-        uses: retroofan/devops-project-cicd/.github/actions/show-config@main
-        with:
-          ENV_NAME: ${{ needs.setup.outputs.ENV_NAME }}
-
       - name: Checkout
         uses: actions/checkout@v5
 
-      - name: Read package version
+      - name: Set VERSION env
         run: |
-          VERSION=$(node -p "require('./package.json').version")
+          VERSION="$(date +'%Y.%m.%d')-$(git rev-parse --short HEAD)"
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
 
       - name: Configure AWS credentials
@@ -53,10 +48,10 @@ jobs:
           target: prod
           platforms: linux/arm64
           push: true
-          tags: ${{ steps.login-ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_NAME }}-${{ needs.setup.outputs.ENV_NAME }}:${{ env.VERSION }}
+          tags: ${{ steps.login-ecr.outputs.registry }}/${{ vars.AWS_ECR_REPOSITORY_NAME }}:${{ env.VERSION }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
   status:
-    needs: [setup, build-and-push]
+    needs: build-and-push
     uses: retroofan/devops-project-cicd/.github/workflows/status.yaml@main
