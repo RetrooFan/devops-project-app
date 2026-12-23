@@ -8,8 +8,6 @@ permissions:
   id-token: write
   contents: read
 
-# DELETE THIS COMMENT
-
 jobs:
   pre-build:
     uses: ./.github/workflows/pre_build.yaml
@@ -17,7 +15,6 @@ jobs:
   build-and-push:
     needs: pre-build
     runs-on: ubuntu-latest
-    environment: prod
     env:
       AWS_REGION: eu-central-1
 
