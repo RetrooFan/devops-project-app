@@ -11,3 +11,6 @@ jobs:
   status:
     needs: pre-build
     uses: retroofan/devops-project-cicd/.github/workflows/status.yaml@main
+    if: always()
+    with:
+      needs_json: ${{ toJSON(needs) }}
