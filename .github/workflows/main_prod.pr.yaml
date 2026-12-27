@@ -1,4 +1,4 @@
-name: Pre build
+name: 'Pre-build'
 
 on:
   pull_request:
