@@ -1,4 +1,4 @@
-name: Build and Push to AWS ECR
+name: 'Build and Push'
 
 on:
   push:
@@ -50,3 +50,6 @@ jobs:
   status:
     needs: build-and-push
     uses: retroofan/devops-project-cicd/.github/workflows/status.yaml@main
+    if: always()
+    with:
+      needs_json: ${{ toJSON(needs) }}
